@@ -1,4 +1,4 @@
-# FraudShield AI – Digital Payment Fraud Detection Shield
+# FraudShield  – Digital Payment Fraud Detection Shield
 
 Track D (imbalanced classification): a transaction risk screener built on the ULB Credit Card Fraud dataset.
 
@@ -99,9 +99,9 @@ Time-based validation, calibration, cost-based thresholds, monitoring.
 
 ## Reproducibility (final experiment)
 
-- Student ID 0649, `random_state = 649`, official stratified 80/20 split (226,980 train / 56,746 test), 3-fold stratified cross-validation inside the training part. SMOTE and scaling are fitted inside the training folds only. The test set is used once, in notebook 06.
+- Official stratified 80/20 split (226,980 train / 56,746 test), 3-fold stratified cross-validation inside the training part. SMOTE and scaling are fitted inside the training folds only. The test set is used once, in notebook 06.
 - Environment used: Python 3.12.3, scikit-learn 1.9.1, imbalanced-learn 0.14.2, pandas 3.0.6, numpy 2.5.4 (notebooks need `pip install imbalanced-learn matplotlib seaborn jupyter` as well as `Deployment/requirements.txt`).
 - Steps: download `original_dataset.csv` from the Google Drive link above and place it at `Dataset/original_dataset.csv` (or let notebook 01 download the mirror), then run notebooks 01 to 06 in order from a fresh kernel. Notebook 01 generates `Dataset/cleaned_dataset.csv`. A clean rerun of notebook 06 reproduced `fraud_model.pkl`, `metrics.json` and `threshold_config.json` byte for byte on the machine used.
 - Tests: `python Deployment/test_app.py` (24 tests). Two of them need `Dataset/cleaned_dataset.csv` and are skipped when it is absent, as in the GitHub copy.
 
-.
+## App link: https://fraudshield-digital-payment-fraud-detection-shield-adcbrsbqyca.streamlit.app/
