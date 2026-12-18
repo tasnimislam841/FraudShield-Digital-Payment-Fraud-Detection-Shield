@@ -5,9 +5,13 @@ import joblib, numpy as np, pandas as pd
 
 HERE = Path(__file__).parent
 MODEL_COLS = [f"V{i}" for i in range(1, 29)] + ["Amount"]  # columns the saved pipeline uses
-ACTIONS = {"Low": "Approve for normal processing.",
-           "Medium": "Flag for extra verification, for example an OTP or other authentication.",
-           "High": "Send for urgent manual review; consider holding it, following the platform's fraud policy."}
+ACTIONS = {
+    "Low": "Continue normal processing under existing fraud controls.",
+
+    "Medium": "Flag for extra verification, for example an OTP or other authentication.",
+
+    "High": "Send for urgent manual review; consider holding it, following the platform's fraud policy."
+}
 
 class ArtifactError(Exception):
     pass
